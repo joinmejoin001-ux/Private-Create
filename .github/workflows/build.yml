@@ -9,18 +9,15 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
         
+      # Use Gradle 8.5, which is more stable for CI environments
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: 8.9 }
+        with: { gradle-version: 8.5 }
         
-      # This step automatically creates the local.properties file the app needs
       - name: Create local.properties
         run: echo "sdk.dir=$ANDROID_HOME" > local.properties
-        
-      # Accept Android SDK licenses just in case
-      - name: Accept Android Licenses
-        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
-      - run: gradle assembleDebug --no-daemon --stacktrace
+      # Give Gradle more memory to prevent the daemon from crashing
+      - run: gradle assembleDebug --no-daemon --stacktrace -Dorg.gradle.jvmargs=-Xmx2048m
       
       - uses: actions/upload-artifact@v4
         with:
