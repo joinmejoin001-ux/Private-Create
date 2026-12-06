@@ -261,5 +261,5 @@ fun CandlestickAndIndicatorPanel(
     }
 }
 
-private fun fmt(v: Double, decimals: Int): String =
+private fun formatChartValue(v: Double, decimals: Int): String =
     String.format(Locale.US, "%.${decimals.coerceIn(1, 5)}f", v)
