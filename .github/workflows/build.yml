@@ -1,18 +1,17 @@
 
-name: Build Android APK
+name: Build Synthetic Signals AI APK
 
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout source code
+      - name: Checkout project
         uses: actions/checkout@v4
 
       - name: Set up Java
@@ -21,21 +20,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Check Android SDK
-        run: |
-          echo "Android SDK: $ANDROID_HOME"
-          ls "$ANDROID_HOME"
+      - name: Install Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
-      - name: Make Gradle executable
-        run: chmod +x gradlew
+      - name: Generate Gradle Wrapper
+        run: gradle wrapper --gradle-version 8.9
 
-      - name: Build Debug APK
+      - name: Build Android APK
         run: ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Android-APK
+          name: Synthetic-Signals-AI-APK
           path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
           retention-days: 7
